@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguimiento del Proyecto STDD - INR</title>
+<style>
+:root {
+  --bg:#f3f6fb;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#64748b;
+  --line:#dbe4ef;
+  --blue:#2563eb;
+  --green:#16a34a;
+  --orange:#f59e0b;
+  --purple:#7c3aed;
+  --red:#dc2626;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,#123a70,#1d5aa6);color:white;padding:28px 34px}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;opacity:.92}
+.container{padding:24px;max-width:1500px;margin:auto}
+.summary-grid{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:16px;margin-bottom:20px}
+.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.card-title{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.card-value{font-size:30px;font-weight:800;margin:8px 0;color:#123a70}
+.card p{font-size:13px;color:var(--muted);margin:8px 0 0}
+.progress{height:9px;background:#e5edf7;border-radius:999px;overflow:hidden}
+.progress div{height:100%;background:var(--blue);border-radius:999px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0}
+.toolbar input,.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-width:230px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.gantt{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.08);overflow:auto}
+.gantt-inner{min-width:1150px}
+.gantt-head,.gantt-row{display:grid;grid-template-columns:390px 1fr;align-items:stretch}
+.gantt-head{position:sticky;top:0;background:white;z-index:4;border-bottom:1px solid var(--line)}
+.gantt-head .left-head{padding:12px;font-weight:800;color:#123a70}
+.timeline-head{position:relative;height:48px;border-left:1px solid var(--line);background:repeating-linear-gradient(to right,#f8fafc 0,#f8fafc 8.2%,#ffffff 8.2%,#ffffff 16.4%)}
+.month{position:absolute;top:0;height:48px;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#334155}
+.gantt-row{min-height:54px;border-bottom:1px solid #edf2f7}
+.gantt-row.summary{background:#f8fbff;font-weight:700}
+.task-info{padding:10px 12px;border-right:1px solid var(--line)}
+.task-title{font-size:13.5px}
+.task-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+.timeline-cell{position:relative;background:repeating-linear-gradient(to right,#ffffff 0,#ffffff 8.2%,#f8fafc 8.2%,#f8fafc 16.4%)}
+.bar{position:absolute;top:13px;height:28px;border-radius:8px;background:#94a3b8;overflow:hidden;box-shadow:0 2px 7px rgba(15,23,42,.18);min-width:8px}
+.bar span{position:absolute;left:6px;top:6px;color:white;font-size:11px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.bar-progress{height:100%;background:rgba(255,255,255,.38)}
+.fase-1{background:var(--blue)}
+.fase-2{background:var(--green)}
+.fase-3{background:var(--orange)}
+.cierre{background:var(--purple)}
+.proyecto-general{background:var(--red)}
+.table-section{margin-top:22px;background:white;border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f8fafc;color:#334155}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin:24px}
+@media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}.gantt-head,.gantt-row{grid-template-columns:310px 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Seguimiento del Proyecto STDD - INRR</h1>
+  <p>Implementación del Sistema de Trámite Documentario Digital en el Instituto Nacional de Rehabilitación “Dra. Adriana Rebaza Flores” Amistad Perú – Japón</p>
+</header>
+
+<div class="container">
+
+  <section class="info-section">
+    <h2>Información General del Proyecto</h2>
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Objetivo</h3>
+        <p>Implementar el Sistema de Trámite Documentario Digital (STDD) en el Instituto Nacional de Rehabilitación, con la finalidad de optimizar la gestión documentaria, mejorar los tiempos de atención, fortalecer la trazabilidad de los documentos y contribuir a la transformación digital institucional.</p>
+      </div>
+      <div class="info-box">
+        <h3>Alcance</h3>
+        <p>El proyecto contempla las actividades de instalación, configuración, capacitación, pruebas funcionales y puesta en producción del Sistema de Trámite Documentario Digital para las diferentes áreas administrativas y asistenciales de la institución.</p>
+      </div>
+      <div class="info-box">
+        <h3>Duración del Proyecto</h3>
+        <ul>
+          <li><strong>Duración:</strong> 112 días hábiles</li>
+          <li><strong>Inicio:</strong> 28 de mayo de 2026</li>
+          <li><strong>Fin:</strong> 30 de octubre de 2026</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="summary-grid">
+    <div class="card">
+      <div class="card-title">Avance general</div>
+      <div class="card-value">2%</div>
+      <div class="progress"><div style="width:2%"></div></div>
+      <p>Duración total: 112 días hábiles</p>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Fase 1</div>
+      <div class="card-value">4%</div>
+      <div class="progress"><div style="width:4%"></div></div>
+      <p>28/05/2026 - 31/07/2026</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Fase 2</div>
+      <div class="card-value">0%</div>
+      <div class="progress"><div style="width:0%"></div></div>
+      <p>03/08/2026 - 08/09/2026</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Fase 3</div>
+      <div class="card-value">0%</div>
+      <div class="progress"><div style="width:0%"></div></div>
+      <p>09/09/2026 - 27/10/2026</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Cierre</div>
+      <div class="card-value">0%</div>
+      <div class="progress"><div style="width:0%"></div></div>
+      <p>28/10/2026 - 30/10/2026</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div>
+      <input id="search" type="text" placeholder="Buscar actividad...">
+      <select id="phaseFilter">
+        <option value="Todos">Todas las fases</option>
+        <option value="Proyecto General">Proyecto General</option>
+        <option value="Fase 1">Fase 1</option>
+        <option value="Fase 2">Fase 2</option>
+        <option value="Fase 3">Fase 3</option>
+        <option value="Cierre">Cierre</option>
+      </select>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--red)"></i>Proyecto</span>
+      <span><i class="dot" style="background:var(--blue)"></i>Fase 1</span>
+      <span><i class="dot" style="background:var(--green)"></i>Fase 2</span>
+      <span><i class="dot" style="background:var(--orange)"></i>Fase 3</span>
+      <span><i class="dot" style="background:var(--purple)"></i>Cierre</span>
+    </div>
+  </div>
+
+  <section class="gantt">
+    <div class="gantt-inner">
+      <div class="gantt-head">
+        <div class="left-head">Actividad</div>
+        <div class="timeline-head"><div class="month" style="left:0.000%;width:2.564%">Mayo</div><div class="month" style="left:2.564%;width:19.231%">Junio</div><div class="month" style="left:21.795%;width:19.872%">Julio</div><div class="month" style="left:41.667%;width:19.872%">Agosto</div><div class="month" style="left:61.538%;width:19.231%">Setiembre</div><div class="month" style="left:80.769%;width:19.231%">Octubre</div></div>
+      </div>
+      
+    <div class="gantt-row summary" data-phase="Proyecto General" data-status="2">
+      <div class="task-info">
+        <div class="task-title">Implementación del Sistema de Trámite Documentario en el INR</div>
+        <div class="task-meta">2026-05-28 al 2026-10-30 · Sin recurso asignado · Avance 2%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar proyecto-general" style="left:0.000%;width:100.000%;">
+          <div class="bar-progress" style="width:2%"></div>
+          <span>2%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 1" data-status="4">
+      <div class="task-info">
+        <div class="task-title">Implementación de la Gestión Documentaria Interna - Fase 1</div>
+        <div class="task-meta">2026-05-28 al 2026-07-31 · Sin recurso asignado · Avance 4%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:0.000%;width:41.667%;">
+          <div class="bar-progress" style="width:4%"></div>
+          <span>4%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 1" data-status="50">
+      <div class="task-info">
+        <div class="task-title">Inicio y Planificación</div>
+        <div class="task-meta">2026-05-28 al 2026-06-09 · Sin recurso asignado · Avance 50%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:0.000%;width:8.333%;">
+          <div class="bar-progress" style="width:50%"></div>
+          <span>50%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="100">
+      <div class="task-info">
+        <div class="task-title">Presentación funcional del sistema ante la Dirección</div>
+        <div class="task-meta">2026-05-28 al 2026-05-28 · Oficina de TI · Avance 100%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:0.000%;width:0.641%;">
+          <div class="bar-progress" style="width:100%"></div>
+          <span>100%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="100">
+      <div class="task-info">
+        <div class="task-title">Reunión de coordinación e inicio del proyecto</div>
+        <div class="task-meta">2026-06-03 al 2026-06-04 · Oficina de TI, Equipo de Gestión · Avance 100%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:3.846%;width:1.282%;">
+          <div class="bar-progress" style="width:100%"></div>
+          <span>100%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Elaboración y aprobación del proyecto</div>
+        <div class="task-meta">2026-06-05 al 2026-06-09 · Oficina de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:5.128%;width:3.205%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Levantamiento de Información</div>
+        <div class="task-meta">2026-06-05 al 2026-06-12 · Sin recurso asignado · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:5.128%;width:5.128%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Solicitud y recepción de información de usuarios por área</div>
+        <div class="task-meta">2026-06-05 al 2026-06-12 · Oficina de TI, Áreas Usuarias · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:5.128%;width:5.128%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Configuración e implementación</div>
+        <div class="task-meta">2026-06-05 al 2026-06-12 · Sin recurso asignado · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:5.128%;width:5.128%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Configuración e instalación del sistema en ambiente de pruebas</div>
+        <div class="task-meta">2026-06-05 al 2026-06-05 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:5.128%;width:0.641%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Carga de información en el sistema</div>
+        <div class="task-meta">2026-06-08 al 2026-06-12 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:7.051%;width:3.205%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Pruebas y Validación</div>
+        <div class="task-meta">2026-06-08 al 2026-06-26 · Sin recurso asignado · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:7.051%;width:12.179%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Pruebas funcionales del sistema</div>
+        <div class="task-meta">2026-06-08 al 2026-06-12 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:7.051%;width:3.205%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Corrección de observaciones</div>
+        <div class="task-meta">2026-06-15 al 2026-06-26 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:11.538%;width:7.692%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Capacitación a usuarios finales</div>
+        <div class="task-meta">2026-06-29 al 2026-07-10 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:20.513%;width:7.692%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Puesta en producción</div>
+        <div class="task-meta">2026-07-13 al 2026-07-14 · Sin recurso asignado · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:29.487%;width:1.282%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Migración al ambiente de producción</div>
+        <div class="task-meta">2026-07-13 al 2026-07-13 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:29.487%;width:0.641%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Inicio de operaciones del sistema</div>
+        <div class="task-meta">2026-07-14 al 2026-07-14 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:30.128%;width:0.641%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Marcha blanca</div>
+        <div class="task-meta">2026-07-15 al 2026-07-31 · Sin recurso asignado · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:30.769%;width:10.897%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Monitoreo del Sistema</div>
+        <div class="task-meta">2026-07-15 al 2026-07-31 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:30.769%;width:10.897%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 1" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Atención de incidencias y ajustes</div>
+        <div class="task-meta">2026-07-15 al 2026-07-31 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-1" style="left:30.769%;width:10.897%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 2" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Implementación de la Mesa de Partes Virtual e Interoperabilidad - Fase 2</div>
+        <div class="task-meta">2026-08-03 al 2026-09-08 · Sin recurso asignado · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-2" style="left:42.949%;width:23.718%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 2" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Análisis y adecuación de requisitos</div>
+        <div class="task-meta">2026-08-03 al 2026-08-07 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-2" style="left:42.949%;width:3.205%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 2" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Configuración de la Mesa de Partes Virtual</div>
+        <div class="task-meta">2026-08-10 al 2026-08-14 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-2" style="left:47.436%;width:3.205%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 2" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Configuración de interoperabilidad para el intercambio electrónico de documentos</div>
+        <div class="task-meta">2026-08-17 al 2026-08-21 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-2" style="left:51.923%;width:3.205%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 2" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Pruebas funcionales y levantamiento de observaciones</div>
+        <div class="task-meta">2026-08-24 al 2026-08-26 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-2" style="left:56.410%;width:1.923%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 2" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Capacitación a usuarios responsables</div>
+        <div class="task-meta">2026-08-27 al 2026-08-31 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-2" style="left:58.333%;width:3.205%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 2" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Puesta en producción Fase II</div>
+        <div class="task-meta">2026-09-01 al 2026-09-01 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-2" style="left:61.538%;width:0.641%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 2" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Marcha blanca Fase II</div>
+        <div class="task-meta">2026-09-02 al 2026-09-08 · Sin recurso asignado · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-2" style="left:62.179%;width:4.487%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 3" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Implementación de Flujos Documentarios y Procedimientos Técnicos - Fase 3</div>
+        <div class="task-meta">2026-09-09 al 2026-10-27 · Sin recurso asignado · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-3" style="left:66.667%;width:31.410%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 3" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Identificación y análisis de procesos</div>
+        <div class="task-meta">2026-09-09 al 2026-09-15 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-3" style="left:66.667%;width:4.487%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 3" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Diseño y parametrización de flujos documentarios</div>
+        <div class="task-meta">2026-09-16 al 2026-09-22 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-3" style="left:71.154%;width:4.487%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 3" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Configuración de procedimientos técnicos especializados</div>
+        <div class="task-meta">2026-09-23 al 2026-10-06 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-3" style="left:75.641%;width:8.974%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 3" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Pruebas funcionales</div>
+        <div class="task-meta">2026-10-07 al 2026-10-12 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-3" style="left:84.615%;width:3.846%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Fase 3" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Capacitación a usuarios</div>
+        <div class="task-meta">2026-10-13 al 2026-10-19 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-3" style="left:88.462%;width:4.487%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 3" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Puesta en producción Fase III</div>
+        <div class="task-meta">2026-10-20 al 2026-10-20 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-3" style="left:92.949%;width:0.641%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Fase 3" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Marcha blanca Fase III</div>
+        <div class="task-meta">2026-10-21 al 2026-10-27 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar fase-3" style="left:93.590%;width:4.487%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row summary" data-phase="Cierre" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Cierre del Proyecto</div>
+        <div class="task-meta">2026-10-28 al 2026-10-30 · Sin recurso asignado · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar cierre" style="left:98.077%;width:1.923%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Cierre" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Informe final</div>
+        <div class="task-meta">2026-10-28 al 2026-10-29 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar cierre" style="left:98.077%;width:1.282%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="gantt-row" data-phase="Cierre" data-status="0">
+      <div class="task-info">
+        <div class="task-title">Conformidad de implementación</div>
+        <div class="task-meta">2026-10-30 al 2026-10-30 · Equipo de TI · Avance 0%</div>
+      </div>
+      <div class="timeline-cell">
+        <div class="bar cierre" style="left:99.359%;width:0.641%;">
+          <div class="bar-progress" style="width:0%"></div>
+          <span>0%</span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="table-section">
+    <h2>Entregables principales</h2>
+    <table>
+      <thead><tr><th>Entregable</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Proyecto de implementación aprobado</td><td>En proceso</td></tr>
+        <tr><td>Directiva Administrativa para el Uso del Sistema de Gestión Documental en el INR aprobada</td><td>Pendiente</td></tr>
+        <tr><td>Sistema de Trámite Documentario Digital configurado e implementado</td><td>Pendiente</td></tr>
+        <tr><td>Mesa de Partes Virtual implementada y operativa</td><td>Pendiente</td></tr>
+        <tr><td>Interoperabilidad implementada para intercambio electrónico de documentos</td><td>Pendiente</td></tr>
+        <tr><td>Informe final y acta de conformidad</td><td>Pendiente</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<div class="footer">Página de seguimiento generada para control del avance del proyecto STDD.</div>
+
+<script>
+const search = document.getElementById('search');
+const phaseFilter = document.getElementById('phaseFilter');
+const rows = Array.from(document.querySelectorAll('.gantt-row'));
+
+function filterRows() {
+  const q = search.value.toLowerCase();
+  const phase = phaseFilter.value;
+  rows.forEach(row => {
+    const text = row.innerText.toLowerCase();
+    const rowPhase = row.dataset.phase;
+    const show = text.includes(q) && (phase === 'Todos' || rowPhase === phase);
+    row.style.display = show ? 'grid' : 'none';
+  });
+}
+search.addEventListener('input', filterRows);
+phaseFilter.addEventListener('change', filterRows);
+</script>
+</body>
+</html>
